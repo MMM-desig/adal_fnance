@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAL FINANCE</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .section h2 {
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            color: #007bff;
+        }
+        .interactive-button {
+            display: block;
+            width: 100%;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+        .interactive-button:hover {
+            background-color: #e2e6ea;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+        .input-form {
+            background-color: #e9ecef;
+            padding: 15px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 5px solid #007bff;
+            display: none;
+        }
+        .input-form input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 3px;
+        }
+        .action-button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .action-button:hover {
+            background-color: #218838;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        /* НОВЫЙ СТИЛЬ: Сообщение об ошибке */
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            display: none; 
+        }
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background-color: #333;
+            color: white;
+        }
+        .app-buttons img {
+            width: 150px;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .app-buttons img:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ADAL FINANCE</h1>
+        <p>By command A.F.K</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="success-message" id="transfer-success">✅ Перевод успешно осуществлен! Средства отправлены.</div>
+        <div class="success-message" id="payment-success">✅ Оплата успешно прошла! Чек будет отправлен на email.</div>
+        
+        <div class="error-message" id="input-error">
+            ❌ Ошибка! Поле не заполнено.
+        </div>
+        <div class="error-message" id="invalid-account-error">
+            ❌ Ошибка! Номер счета недействителен или не найден.
+        </div>
+        
+        
+        <div class="section" id="translation">
+            <h2>💰 Перевод Средств</h2>
+            
+            <div class="interactive-button" onclick="toggleForm('kaspi-form')">
+                <span style="font-weight: bold;">➡️ Kaspi Bank</span>
+                <p style="margin-top: 5px; font-size: 0.9em;">Перевод на карту или номер телефона Kaspi.</p>
+            </div>
+            <div class="input-form" id="kaspi-form">
+                <label for="kaspi-phone">Введите номер телефона:</label>
+                <input type="tel" id="kaspi-phone" placeholder="+7 7XX XXX XX XX" required>
+                <button class="action-button" onclick="simulateTransaction('kaspi-form')">Перевести</button>
+            </div>
+
+            <div class="interactive-button" onclick="toggleForm('halyk-form')">
+                <span style="font-weight: bold;">➡️ Halyk Bank</span>
+                <p style="margin-top: 5px; font-size: 0.9em;">Перевод по номеру Halyk Bank.</p>
+            </div>
+            <div class="input-form" id="halyk-form">
+                <label for="halyk-phone">Введите номер телефона:</label>
+                <input type="tel" id="halyk-phone" placeholder="+7 7XX XXX XX XX" required>
+                <button class="action-button" onclick="simulateTransaction('halyk-form')">Перевести</button>
+            </div>
+
+            <div class="interactive-button" onclick="toggleForm('freedom-form')">
+                <span style="font-weight: bold;">➡️ Freedom Bank</span>
+                <p style="margin-top: 5px; font-size: 0.9em;">Перевод по номеру Freedom Bank.</p>
+            </div>
+            <div class="input-form" id="freedom-form">
+                <label for="freedom-phone">Введите номер телефона:</label>
+                <input type="tel" id="freedom-phone" placeholder="+7 7XX XXX XX XX" required>
+                <button class="action-button" onclick="simulateTransaction('freedom-form')">Перевести</button>
+            </div>
+
+        </div>
+        
+        <hr>
+
+        <div class="section" id="payment">
+            <h2>💳 Оплата Услуг</h2>
+            
+            <div class="interactive-button" onclick="toggleForm('card-options')">
+                <span style="font-weight: bold;">💳 Оплата Картой (VISA/MasterCard)</span>
+                <p style="margin-top: 5px; font-size: 0.9em;">Выберите банк для оплаты (Kaspi или Halyk).</p>
+            </div>
+            <div class="input-form" id="card-options">
+                <p style="font-weight: bold; margin-bottom: 10px;">Выберите карту для оплаты:</p>
+                
+                <div class="interactive-button" onclick="toggleForm('kaspi-card-sim')">
+                    <span style="font-weight: bold;">🔴 Kaspi Card </span>
+                </div>
+                
+                <div class="interactive-button" onclick="toggleForm('halyk-card-sim')">
+                    <span style="font-weight: bold;">🟢 Halyk Card </span>
+                </div>
+            </div>
+
+            <div class="input-form" id="kaspi-card-sim">
+                <p style="font-weight: bold; margin-bottom: 10px;">Kaspi: Отсканируйте QR-код или введите данные</p>
+                <button class="action-button" style="background-color: #ffc107;" onclick="simulateCameraOpen('kaspi-card-sim')">
+                    📷 Открыть Камеру для QR
+                </button>
+                <hr style="margin: 10px 0;">
+                <label for="kaspi-card-number">Номер карты:</label>
+                <input type="text" id="kaspi-card-number" placeholder="XXXX XXXX XXXX XXXX" required>
+                <button class="action-button" onclick="simulateTransaction('kaspi-card-sim', true)">
+                    Оплатить
+                </button>
+            </div>
+
+            <div class="input-form" id="halyk-card-sim">
+                <p style="font-weight: bold; margin-bottom: 10px;">Halyk: Введите данные карты</p>
+                <label for="halyk-card-number">Номер карты:</label>
+                <input type="text" id="halyk-card-number" placeholder="XXXX XXXX XXXX XXXX" required>
+                <button class="action-button" onclick="simulateTransaction('halyk-card-sim', true)">
+                    Оплатить 
+                </button>
+            </div>
+            
+            <div class="interactive-button" onclick="toggleForm('utility-form')">
+                <span style="font-weight: bold;">💡 Коммунальные Услуги</span>
+                <p style="margin-top: 5px; font-size: 0.9em;">Оплата света, воды, газа и прочего.</p>
+            </div>
+            <div class="input-form" id="utility-form">
+                <label for="utility-account">Введите номер счета/лицевого счета:</label>
+                <input type="text" id="utility-account" placeholder="XXXXXXXXXXX" required>
+                <button class="action-button" onclick="simulateTransaction('utility-form', true)">Оплатить</button>
+            </div>
+            
+            <div class="interactive-button" onclick="toggleForm('mobile-form')">
+                <span style="font-weight: bold;">📱 Мобильная Связь</span>
+                <p style="margin-top: 5px; font-size: 0.9em;">Пополнение баланса сотового оператора.</p>
+            </div>
+            <div class="input-form" id="mobile-form">
+                <label for="mobile-phone">Введите номер телефона:</label>
+                <input type="tel" id="mobile-phone" placeholder="+7 7XX XXX XX XX" required>
+                <button class="action-button" onclick="simulateTransaction('mobile-form', true)">Оплатить</button>
+            </div>
+
+            <div class="interactive-button" onclick="toggleForm('edu-form')">
+                <span style="font-weight: bold;">🎓 Образование</span>
+                <p style="margin-top: 5px; font-size: 0.9em;">Оплата обучения и курсов.</p>
+            </div>
+            <div class="input-form" id="edu-form">
+                <label for="edu-account">Введите номер счета/договора:</label>
+                <input type="text" id="edu-account" placeholder="Номер счета или договора" required>
+                <button class="action-button" onclick="simulateTransaction('edu-form', true)">Оплатить</button>
+            </div>
+
+        </div>
+
+        
+        <hr>
+
+        <div class="section" id="ai-info">
+            <h2>🧠 Интеллектуальный Анализ (AI)</h2>
+            <p><strong>Важное примечание для презентации:</strong> В будущем мы добавим функционал ИИ для **автоматического считывания расходов и доходов**.</p>
+            <p>Это позволит пользователям легко анализировать свои финансы и строить бюджет.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <h3>ВМЕСТЕ ПРОТИВ КОРРУПЦИИ!</h3>
+        <div class="app-buttons">
+            <a href="#" target="_blank" aria-label="Скачать в App Store">
+                <img src="app-store-button.png" alt="App Store">
+            </a>
+            <a href="#" target="_blank" aria-label="Скачать в Google Play">
+                <img src="google-play-button.png" alt="Google Play">
+            </a>
+            <p style="font-size: 0.8em; margin-top: 10px;">Прототип Enactus KZ | 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        const VALID_ACCOUNTS = [
+            '09082009', 
+            '77070707', 
+            '35665325', 
+            '50515358', 
+            '39483729'
+        ];
+        
+        function hideAllForms(exceptId) {
+            document.querySelectorAll('.input-form').forEach(f => {
+                if (f.id !== exceptId) {
+                    f.style.display = 'none';
+                }
+            });
+        }
+        
+        function hideAllSuccessAndErrorMessages() {
+            document.querySelectorAll('.success-message').forEach(m => {
+                m.style.display = 'none';
+            });
+            document.querySelectorAll('.error-message').forEach(m => {
+                m.style.display = 'none';
+            });
+        }
+
+        function toggleForm(formId) {
+            const form = document.getElementById(formId);
+            
+            if (formId === 'card-options') {
+                hideAllForms('card-options');
+            } else {
+                hideAllForms();
+            }
+
+            hideAllSuccessAndErrorMessages();
+
+            if (form.style.display === 'block') {
+                form.style.display = 'none';
+            } else {
+                form.style.display = 'block';
+            }
+        }
+        
+        function simulateCameraOpen(formId) {
+            const button = document.querySelector(`#${formId} .action-button`);
+            
+            if (button) {
+                button.textContent = '...Идет симуляция сканирования QR-кода...';
+                button.style.backgroundColor = '#ffc107'; 
+                
+                setTimeout(() => {
+                    alert('СИМУЛЯЦИЯ: Камера "открылась" и сканирование "успешно" завершено. Нажмите "Оплатить".');
+                    button.textContent = '📷 Открыть Камеру для QR'; 
+                    button.style.backgroundColor = '#28a745'; 
+                }, 1500); 
+            }
+        }
+        
+        function simulateTransaction(formId, isPayment = false) {
+            const form = document.getElementById(formId);
+            let inputElement = form.querySelector('input');
+            
+            hideAllSuccessAndErrorMessages();
+
+            if (!inputElement || inputElement.value.trim() === '') {
+                document.getElementById('input-error').textContent = '❌ Ошибка! Поле не заполнено.';
+                document.getElementById('input-error').style.display = 'block';
+                setTimeout(() => { document.getElementById('input-error').style.display = 'none'; }, 4000);
+                return; 
+            }
+
+            const inputValue = inputElement.value.trim();
+            
+            const isAccountField = formId === 'utility-form' || formId === 'edu-form';
+
+            if (isAccountField) {
+                const cleanedValue = inputValue.replace(/\s/g, ''); 
+                
+                if (!VALID_ACCOUNTS.includes(cleanedValue)) {
+                    document.getElementById('invalid-account-error').style.display = 'block';
+                    setTimeout(() => { document.getElementById('invalid-account-error').style.display = 'none'; }, 4000);
+                    return; // Прерываем выполнение
+                }
+            }
+            
+            form.style.display = 'none';
+            
+            const successMessageId = isPayment ? 'payment-success' : 'transfer-success';
+            const successMessage = document.getElementById(successMessageId);
+            
+            successMessage.style.display = 'block';
+            
+            inputElement.value = '';
+
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+
+</body>
+</html>
